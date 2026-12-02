@@ -23,6 +23,7 @@ import {
 import { OriginMap } from "./components/OriginMap"
 import { MatchaMixer } from "./components/MatchaMixer"
 import { BrewCalculator } from "./components/BrewCalculator"
+import { BrandLogo } from "./components/BrandLogo"
 
 type RegionTabId = "history" | "terroir" | "process"
 
@@ -64,19 +65,8 @@ function SiteNav({
           href={navigationContent.brandHref}
           aria-label={navigationContent.brandAriaLabel}
         >
-          {overlay && !scrolled ? (
-            <span className="brand-mark">{navigationContent.brandMark}</span>
-          ) : overlay && scrolled ? (
-            <span className="brand-mark">{navigationContent.brandMark}</span>
-          ) : (
-            <img
-              src={navigationContent.brandLogo}
-              alt=""
-              aria-hidden="true"
-              className="brand-logo-img mix-blend-multiply"
-            />
-          )}
-          <span>{navigationContent.brandName}</span>
+          <BrandLogo />
+          <span className="brand-text">{navigationContent.brandName}</span>
         </a>
         <div className="nav-links">
           {navigationContent.items.map((item) => (
@@ -736,7 +726,7 @@ function App() {
 
       <footer>
         <a className="brand footer-brand" href={footerContent.brandHref}>
-          <span className="brand-mark">{footerContent.brandMark}</span>
+          <BrandLogo />
           <span>{footerContent.brandName}</span>
         </a>
         <p>{footerContent.tagline}</p>
