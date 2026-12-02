@@ -7,18 +7,6 @@ type OriginMapProps = {
   onSelectRegion: (id: string) => void
 }
 
-// Offset positions (% in map-canvas) carefully arranged around real projected pin anchors so photo pins never collide
-const pinOffsets: Record<
-  string,
-  { left: string; top: string; align: "left" | "right" }
-> = {
-  shizuoka: { left: "69%", top: "63%", align: "right" },
-  nishio: { left: "53%", top: "77%", align: "right" },
-  uji: { left: "34%", top: "58%", align: "left" },
-  yame: { left: "16%", top: "74%", align: "left" },
-  kirishima: { left: "24%", top: "90%", align: "right" },
-}
-
 export function OriginMap({
   regions,
   selected,
@@ -118,11 +106,7 @@ export function OriginMap({
         </div>
 
         {regions.map((region) => {
-          const pos = pinOffsets[region.id] ?? {
-            left: "50%",
-            top: "50%",
-            align: "right",
-          }
+          const pos = region.mapPin
           const isActive = selected.id === region.id
           return (
             <button
