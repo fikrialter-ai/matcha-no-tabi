@@ -94,12 +94,29 @@ function InnerPageHeader({ page }: { page: Exclude<Page, "home"> }) {
       <div className="inner-page-title section-shell">
         <p>{navigationContent.innerHeaderJournalLabel}</p>
         <h1>{pageNames[page]}</h1>
-        <a href={navigationContent.brandHref}>
-          <span>{navigationContent.innerHeaderBackArrow}</span>{" "}
-          {navigationContent.innerHeaderBackLabel}
-        </a>
       </div>
     </header>
+  )
+}
+
+function MatchaProcess() {
+  const process = gradesPageContent.process
+
+  return (
+    <section className="process" id="process">
+      <div className="process-image">
+        <img src={process.image} alt={process.imageAlt} loading="lazy" />
+      </div>
+      <div className="process-copy">
+        <p className="eyebrow light">{process.eyebrow}</p>
+        <h2>{process.heading}</h2>
+        <p>{process.description}</p>
+        <div className="process-stat">
+          <strong>{process.statValue}</strong>
+          <span>{process.statLabel}</span>
+        </div>
+      </div>
+    </section>
   )
 }
 
@@ -181,7 +198,7 @@ function App() {
         <>
           <header className="hero" id="home">
             <div className="hero-shade" />
-            <div className="hero-content">
+            <div className="hero-content section-shell">
               <p className="eyebrow light">{heroContent.eyebrow}</p>
               <h1>
                 {heroContent.titleMain}
@@ -238,6 +255,8 @@ function App() {
               </div>
             </div>
           </section>
+
+          <MatchaProcess />
 
           <SectionNextBanner page="home" />
         </>
@@ -643,26 +662,7 @@ function App() {
             </aside>
           </section>
 
-          <section className="process" id="process">
-            <div className="process-image">
-              <img
-                src={gradesPageContent.process.image}
-                alt={gradesPageContent.process.imageAlt}
-                loading="lazy"
-              />
-            </div>
-            <div className="process-copy">
-              <p className="eyebrow light">
-                {gradesPageContent.process.eyebrow}
-              </p>
-              <h2>{gradesPageContent.process.heading}</h2>
-              <p>{gradesPageContent.process.description}</p>
-              <div className="process-stat">
-                <strong>{gradesPageContent.process.statValue}</strong>
-                <span>{gradesPageContent.process.statLabel}</span>
-              </div>
-            </div>
-          </section>
+          <MatchaProcess />
 
           <SectionNextBanner page="grades" />
         </>
@@ -679,7 +679,7 @@ function App() {
               <p>{servePageContent.intro}</p>
             </div>
 
-            <div className="serve-layout">
+            <div className="serve-layout section-shell">
               <div className="serve-video">
                 <div className="serve-video-frame">
                   <video
