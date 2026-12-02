@@ -180,13 +180,10 @@ export function buildMixResult(
   )
 
   let recommendedGradeId = "ceremonial"
-  let recommendedGradeName = "Ceremonial (Koicha · Usucha)"
-  if (baseId === "latte" && addons.length > 0) {
-    recommendedGradeId = "latte"
-    recommendedGradeName = "Latte Blend"
-  } else if (baseId === "latte" || addons.length > 0) {
+  let recommendedGradeName = "Ceremonial Grade (Seduhan Murni)"
+  if (baseId === "latte" || addons.length > 0) {
     recommendedGradeId = "premium"
-    recommendedGradeName = "Premium (Matcha Harian)"
+    recommendedGradeName = "Premium Grade (Harian & Latte)"
   }
 
   const bottomAddons = addons.filter((a) => a.position === "bottom")

@@ -1999,12 +1999,12 @@ footer > p {
   }
 }
 
-/* Home quick chapter cards */
+/* Home quick chapter cards (2x2 desktop, 1 column mobile) */
 .home-quick-grid {
   border-top: 1px solid var(--color-sand);
   display: grid;
-  gap: 1.5rem;
-  grid-template-columns: repeat(3, 1fr);
+  gap: 1.25rem;
+  grid-template-columns: repeat(2, 1fr);
   margin-left: auto;
   margin-top: 4rem;
   max-width: 55rem;
@@ -2507,5 +2507,856 @@ footer > p {
   .mixer-visual-panel,
   .mixer-result-card {
     padding: 1.4rem 1.25rem;
+  }
+}
+
+
+/* Stage 1 media & copywriting refinements */
+.about-logo {
+  display: block;
+  filter: brightness(1.06) contrast(1.08);
+  height: auto;
+  margin-bottom: 1.5rem;
+  mix-blend-mode: multiply;
+  width: clamp(6.5rem, 11vw, 9.25rem);
+}
+
+.grade-card:last-child:nth-child(odd) {
+  grid-column: 1 / -1;
+}
+
+.grade-characteristics {
+  color: rgba(77, 38, 11, 0.9);
+  font-size: 0.95rem;
+  line-height: 1.65;
+  margin-top: 0.95rem;
+}
+
+.grade-knowledge {
+  background: rgba(255, 255, 255, 0.28);
+  border: 1px solid var(--color-sand);
+  margin-top: 2.5rem;
+  padding: clamp(1.6rem, 3vw, 2.4rem);
+}
+
+.grade-knowledge h3 {
+  font-family: var(--font-serif-text);
+  font-size: 1.35rem;
+  font-weight: 500;
+  margin-bottom: 0.65rem;
+}
+
+.grade-knowledge p {
+  color: rgba(77, 38, 11, 0.92);
+  font-size: 1rem;
+  line-height: 1.75;
+  max-width: 62rem;
+}
+
+.serve-video-frame {
+  align-items: center;
+  background: #22291a;
+  border-radius: 0.85rem;
+  display: flex;
+  justify-content: center;
+  overflow: hidden;
+  padding: clamp(0.75rem, 2vw, 1.5rem);
+}
+
+.serve-video-frame video {
+  aspect-ratio: 9 / 16;
+  border-radius: 0.6rem;
+  display: block;
+  max-height: 36rem;
+  object-fit: cover;
+  width: auto;
+  max-width: 100%;
+}
+
+.video-credit-note {
+  color: rgba(77, 38, 11, 0.82);
+  font-size: 0.85rem;
+  text-align: right;
+}
+
+@media (max-width: 640px) {
+  .video-credit-note {
+    text-align: left;
+  }
+}
+
+
+/* =========================================================
+   Stage 2 UX & Interactivity: Sticky Nav, Tabs, Brew Timer
+   ========================================================= */
+
+/* Compact Sticky Navigation Bar */
+.sticky-nav-bar {
+  left: 0;
+  position: sticky;
+  right: 0;
+  top: 0;
+  transition:
+    background 220ms ease,
+    box-shadow 220ms ease,
+    border-color 220ms ease;
+  z-index: 40;
+}
+
+.sticky-nav-bar.is-overlay {
+  color: var(--color-paper);
+  left: 0;
+  position: fixed;
+  right: 0;
+  top: 0;
+}
+
+.sticky-nav-bar.is-overlay .nav-shell,
+.sticky-nav-bar.is-inner .nav-shell {
+  border-bottom: 1px solid rgba(232, 227, 203, 0.22);
+  left: auto;
+  margin-inline: auto;
+  max-width: 92rem;
+  padding: 1rem clamp(1rem, 4.5vw, 4.5rem);
+  position: relative;
+  right: auto;
+}
+
+.sticky-nav-bar.is-inner {
+  background: rgba(232, 227, 203, 0.94);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--color-sand);
+  color: var(--color-ink);
+}
+
+.sticky-nav-bar.is-inner .nav-shell {
+  border-bottom: 0;
+}
+
+.sticky-nav-bar.is-overlay.is-scrolled {
+  background: rgba(38, 46, 26, 0.94);
+  backdrop-filter: blur(10px);
+  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.18);
+}
+
+.sticky-nav-bar.is-overlay.is-scrolled .nav-shell {
+  border-bottom-color: transparent;
+  padding-bottom: 0.8rem;
+  padding-top: 0.8rem;
+}
+
+.sticky-nav-bar.is-inner.is-scrolled {
+  box-shadow: 0 4px 16px rgba(77, 38, 11, 0.08);
+}
+
+#region-story {
+  scroll-margin-top: 5.2rem;
+}
+
+/* Single-row ultra-compact mobile sticky navbar (375px–430px friendly) */
+@media (max-width: 900px) {
+  .sticky-nav-bar.is-overlay .nav-shell,
+  .sticky-nav-bar.is-inner .nav-shell {
+    align-items: center;
+    flex-wrap: nowrap;
+    gap: 0.65rem;
+    padding: 0.65rem 0.9rem;
+  }
+
+  .sticky-nav-bar .brand > span:not(.brand-mark) {
+    display: none;
+  }
+
+  .sticky-nav-bar .brand-mark {
+    flex-shrink: 0;
+    font-size: 0.95rem;
+    height: 2rem;
+    width: 2rem;
+  }
+
+  .sticky-nav-bar .nav-links {
+    border-top: 0;
+    flex: 1 1 auto;
+    font-size: 0.78rem;
+    gap: 0.55rem;
+    justify-content: space-between;
+    min-width: 0;
+    order: 0;
+    overflow-x: auto;
+    padding-top: 0;
+    scrollbar-width: none;
+    white-space: nowrap;
+    width: auto;
+  }
+
+  .sticky-nav-bar .nav-links::-webkit-scrollbar {
+    display: none;
+  }
+
+  .sticky-nav-bar .nav-cta {
+    display: none;
+  }
+}
+
+/* Next-Section Transition Banner */
+.next-banner-surface {
+  background: var(--color-paper);
+}
+
+.next-section-banner {
+  align-items: center;
+  border-top: 1px solid var(--color-sand);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.5rem;
+  justify-content: space-between;
+  padding-bottom: clamp(2.8rem, 5vw, 4.2rem);
+  padding-top: clamp(2.4rem, 4vw, 3.6rem);
+}
+
+.next-section-banner > div {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.next-section-banner > div span {
+  color: var(--color-matcha);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.next-section-banner > div strong {
+  font-family: var(--font-serif-text);
+  font-size: clamp(1.25rem, 2.2vw, 1.75rem);
+  font-weight: 500;
+  line-height: 1.3;
+}
+
+.next-section-btn {
+  align-items: center;
+  background: var(--color-forest);
+  color: var(--color-paper);
+  display: inline-flex;
+  font-size: 0.875rem;
+  font-weight: 500;
+  gap: 0.85rem;
+  letter-spacing: 0.08em;
+  min-height: 3.1rem;
+  padding: 0.75rem 1.4rem;
+  text-decoration: none;
+  text-transform: uppercase;
+  transition: background 180ms ease;
+}
+
+.next-section-btn:hover {
+  background: var(--color-ink);
+}
+
+/* Safe-area padding for footer & floating Back-to-Top button */
+footer {
+  padding-bottom: calc(3.2rem + env(safe-area-inset-bottom, 0px));
+}
+
+.floating-back-top {
+  align-items: center;
+  background: var(--color-forest);
+  border: 1px solid rgba(232, 227, 203, 0.65);
+  border-radius: 999px;
+  bottom: calc(1.25rem + env(safe-area-inset-bottom, 0px));
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.22);
+  color: var(--color-paper);
+  cursor: pointer;
+  display: inline-flex;
+  font-size: 1.15rem;
+  height: 2.85rem;
+  justify-content: center;
+  position: fixed;
+  right: 1.15rem;
+  transition: transform 160ms ease, background 160ms ease;
+  width: 2.85rem;
+  z-index: 35;
+}
+
+.floating-back-top:hover {
+  background: var(--color-ink);
+  transform: translateY(-2px);
+}
+
+/* Comparison Tables (5 Regions & 3 Grades) */
+.comparison-block {
+  border-top: 1px solid var(--color-sand);
+  margin-top: 4rem;
+  padding-top: 2.4rem;
+}
+
+.comparison-head h3 {
+  font-family: var(--font-serif-text);
+  font-size: clamp(1.55rem, 2.6vw, 2.2rem);
+  font-weight: 500;
+  margin-top: 0.65rem;
+}
+
+.comparison-table-wrap {
+  margin-top: 1.4rem;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.comparison-table {
+  border-collapse: collapse;
+  font-size: 0.95rem;
+  min-width: 36rem;
+  text-align: left;
+  width: 100%;
+}
+
+.comparison-table th {
+  background: rgba(59, 71, 40, 0.1);
+  border-bottom: 1px solid var(--color-sand);
+  color: var(--color-ink);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  padding: 0.85rem 1rem;
+  text-transform: uppercase;
+}
+
+.comparison-table td {
+  border-bottom: 1px solid rgba(184, 180, 157, 0.6);
+  color: rgba(77, 38, 11, 0.92);
+  line-height: 1.55;
+  padding: 0.9rem 1rem;
+  vertical-align: top;
+}
+
+.comparison-table tbody tr {
+  transition: background 150ms ease;
+}
+
+.origins .comparison-table tbody tr {
+  cursor: pointer;
+}
+
+.origins .comparison-table tbody tr:hover,
+.comparison-table tbody tr.is-selected-row {
+  background: rgba(59, 71, 40, 0.12);
+}
+
+/* Region Flavor Score Panel (1–5 scale) */
+.region-flavor-panel {
+  background: rgba(255, 255, 255, 0.32);
+  border: 1px solid var(--color-sand);
+  margin-bottom: 2rem;
+  padding: clamp(1.25rem, 2.6vw, 1.85rem);
+}
+
+.flavor-panel-head {
+  align-items: baseline;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  justify-content: space-between;
+  margin-bottom: 1.1rem;
+}
+
+.flavor-panel-head strong {
+  font-family: var(--font-serif-text);
+  font-size: 1.1875rem;
+  font-weight: 500;
+}
+
+.flavor-panel-head span {
+  color: var(--color-matcha);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.flavor-bars-grid {
+  display: grid;
+  gap: 1rem 1.6rem;
+  grid-template-columns: repeat(4, 1fr);
+}
+
+.flavor-bar-meta {
+  display: flex;
+  font-size: 0.875rem;
+  justify-content: space-between;
+  margin-bottom: 0.45rem;
+}
+
+.flavor-bar-meta span {
+  font-weight: 500;
+}
+
+.flavor-segments {
+  display: grid;
+  gap: 0.3rem;
+  grid-template-columns: repeat(5, 1fr);
+}
+
+.flavor-seg {
+  background: rgba(77, 38, 11, 0.14);
+  border-radius: 2px;
+  height: 0.48rem;
+}
+
+.flavor-seg.is-filled {
+  background: var(--color-forest);
+}
+
+/* Region 3-Tab Detail System */
+.region-tabs-container {
+  border: 1px solid var(--color-sand);
+  margin-bottom: 2.8rem;
+}
+
+.region-tab-bar {
+  background: rgba(59, 71, 40, 0.08);
+  border-bottom: 1px solid var(--color-sand);
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+}
+
+.region-tab-btn {
+  background: transparent;
+  border: 0;
+  border-right: 1px solid var(--color-sand);
+  color: var(--color-ink);
+  cursor: pointer;
+  font-size: 0.9375rem;
+  font-weight: 500;
+  padding: 0.95rem 0.75rem;
+  text-align: center;
+  transition: background 160ms ease, color 160ms ease;
+}
+
+.region-tab-btn:last-child {
+  border-right: 0;
+}
+
+.region-tab-btn:hover {
+  background: rgba(59, 71, 40, 0.14);
+}
+
+.region-tab-btn.is-active {
+  background: var(--color-forest);
+  color: var(--color-paper);
+  font-weight: 600;
+}
+
+.region-tab-panel {
+  background: rgba(255, 255, 255, 0.24);
+  padding: clamp(1.35rem, 3vw, 2.2rem);
+}
+
+.region-tab-panel h4 {
+  color: var(--color-matcha);
+  font-family: var(--font-serif-text);
+  font-size: 1.25rem;
+  font-weight: 600;
+  margin-bottom: 0.65rem;
+}
+
+.region-tab-panel p {
+  color: rgba(77, 38, 11, 0.94);
+  font-size: 1.03rem;
+  line-height: 1.75;
+}
+
+.tab-pane-single {
+  max-width: 52rem;
+}
+
+.tab-pane-split {
+  display: grid;
+  gap: 1.8rem 3rem;
+  grid-template-columns: 1fr 1fr;
+}
+
+/* Brew Ratio Calculator & 30s Chasen Timer */
+.brew-calc-section {
+  padding-bottom: clamp(4rem, 7vw, 6.5rem);
+  padding-top: clamp(2rem, 4vw, 3.5rem);
+}
+
+.brew-calc-heading .heading-note {
+  max-width: 28rem;
+}
+
+.brew-style-tabs {
+  display: grid;
+  gap: 0.85rem;
+  grid-template-columns: repeat(3, 1fr);
+  margin-bottom: 2rem;
+}
+
+.brew-tab-btn {
+  background: rgba(255, 255, 255, 0.3);
+  border: 1px solid var(--color-sand);
+  color: var(--color-ink);
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  padding: 1.05rem 1.2rem;
+  text-align: left;
+  transition: background 160ms ease, border-color 160ms ease, color 160ms ease;
+}
+
+.brew-tab-btn:hover {
+  border-color: var(--color-forest);
+}
+
+.brew-tab-btn.is-active {
+  background: var(--color-forest);
+  border-color: var(--color-forest);
+  color: var(--color-paper);
+}
+
+.brew-tab-btn strong {
+  font-family: var(--font-serif-text);
+  font-size: 1.1875rem;
+  font-weight: 500;
+}
+
+.brew-tab-btn small {
+  font-size: 0.85rem;
+  line-height: 1.4;
+  opacity: 0.9;
+}
+
+.brew-calc-grid {
+  align-items: stretch;
+  display: grid;
+  gap: clamp(1.8rem, 3.5vw, 3rem);
+  grid-template-columns: 1.25fr 0.75fr;
+}
+
+.brew-ratio-card {
+  background: rgba(255, 255, 255, 0.34);
+  border: 1px solid var(--color-sand);
+  display: flex;
+  flex-direction: column;
+  gap: 1.4rem;
+  padding: clamp(1.35rem, 3vw, 2.1rem);
+}
+
+.brew-servings-bar {
+  align-items: center;
+  border-bottom: 1px solid var(--color-sand);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.85rem;
+  justify-content: space-between;
+  padding-bottom: 1rem;
+}
+
+.brew-servings-bar > span {
+  font-size: 0.875rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.servings-stepper {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+.serving-pill {
+  background: transparent;
+  border: 1px solid var(--color-sand);
+  color: var(--color-ink);
+  cursor: pointer;
+  font-size: 0.85rem;
+  font-weight: 500;
+  padding: 0.4rem 0.8rem;
+  transition: background 150ms ease, color 150ms ease;
+}
+
+.serving-pill.is-active {
+  background: var(--color-ink);
+  border-color: var(--color-ink);
+  color: var(--color-paper);
+}
+
+.brew-metrics-grid {
+  display: grid;
+  gap: 0.9rem;
+  grid-template-columns: repeat(3, 1fr);
+}
+
+.brew-metric-box {
+  background: rgba(232, 227, 203, 0.65);
+  border: 1px solid var(--color-sand);
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  padding: 1rem 1.05rem;
+}
+
+.brew-metric-box span {
+  color: var(--color-matcha);
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.brew-metric-box strong {
+  font-family: var(--font-serif-text);
+  font-size: 1.35rem;
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.brew-metric-box small {
+  color: rgba(77, 38, 11, 0.85);
+  font-size: 0.82rem;
+  line-height: 1.4;
+}
+
+.brew-temp-warning {
+  background: rgba(77, 38, 11, 0.08);
+  border-left: 3px solid var(--color-ink);
+  color: var(--color-ink);
+  font-size: 0.92rem;
+  line-height: 1.55;
+  padding: 0.8rem 1rem;
+}
+
+.brew-tip-box {
+  color: rgba(77, 38, 11, 0.92);
+  font-size: 0.95rem;
+  line-height: 1.6;
+}
+
+.brew-extra-tip {
+  color: rgba(77, 38, 11, 0.82);
+  font-size: 0.88rem;
+  margin-top: 0.45rem;
+}
+
+.brew-timer-card {
+  align-items: center;
+  background: var(--color-forest);
+  color: var(--color-paper);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: clamp(1.5rem, 3vw, 2.1rem);
+  text-align: center;
+}
+
+.brew-timer-top {
+  align-items: baseline;
+  border-bottom: 1px solid rgba(232, 227, 203, 0.24);
+  display: flex;
+  justify-content: space-between;
+  padding-bottom: 0.8rem;
+  width: 100%;
+}
+
+.brew-timer-top span {
+  font-size: 0.8rem;
+  letter-spacing: 0.08em;
+  opacity: 0.88;
+  text-transform: uppercase;
+}
+
+.brew-timer-top strong {
+  font-family: var(--font-serif-text);
+  font-size: 1.05rem;
+  font-weight: 500;
+}
+
+.brew-timer-dial {
+  align-items: center;
+  display: grid;
+  margin: 1.35rem 0 1rem;
+  place-items: center;
+  position: relative;
+  width: 10.5rem;
+}
+
+.timer-ring-svg {
+  display: block;
+  grid-area: 1 / 1;
+  height: 10.5rem;
+  width: 10.5rem;
+}
+
+.timer-readout {
+  display: flex;
+  flex-direction: column;
+  grid-area: 1 / 1;
+}
+
+.timer-readout strong {
+  font-family: var(--font-serif-text);
+  font-size: 2.2rem;
+  font-weight: 500;
+  line-height: 1;
+}
+
+.timer-readout span {
+  font-size: 0.78rem;
+  letter-spacing: 0.06em;
+  margin-top: 0.35rem;
+  opacity: 0.88;
+  text-transform: uppercase;
+}
+
+.brew-timer-note {
+  color: rgba(232, 227, 203, 0.94);
+  font-size: 0.92rem;
+  line-height: 1.55;
+  margin-bottom: 1.25rem;
+  max-width: 20rem;
+}
+
+.brew-timer-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+  justify-content: center;
+  width: 100%;
+}
+
+.timer-btn-start {
+  background: var(--color-paper);
+  border: 1px solid var(--color-paper);
+  color: var(--color-forest);
+  cursor: pointer;
+  flex: 1 1 auto;
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  min-height: 2.9rem;
+  padding: 0.65rem 1.1rem;
+  text-transform: uppercase;
+}
+
+.timer-btn-reset {
+  background: transparent;
+  border: 1px solid rgba(232, 227, 203, 0.5);
+  color: var(--color-paper);
+  cursor: pointer;
+  font-size: 0.82rem;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  min-height: 2.9rem;
+  padding: 0.65rem 1rem;
+  text-transform: uppercase;
+}
+
+@media (max-width: 960px) {
+  .flavor-bars-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .brew-calc-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 640px) {
+  .section-shell {
+    padding-inline: 1.15rem;
+  }
+
+  .inner-page-title {
+    padding-bottom: 2.2rem;
+    padding-top: 1.9rem;
+  }
+
+  .section-heading h2,
+  .serve-heading h2 {
+    font-size: clamp(2.15rem, 9.2vw, 2.9rem);
+  }
+
+  .tab-pane-split,
+  .brew-style-tabs,
+  .brew-metrics-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .comparison-table {
+    font-size: 0.875rem;
+    min-width: 34rem;
+  }
+
+  .comparison-table th,
+  .comparison-table td {
+    padding: 0.75rem 0.8rem;
+  }
+
+  .region-tab-btn {
+    font-size: 0.82rem;
+    padding: 0.8rem 0.4rem;
+  }
+
+  .flavor-bars-grid {
+    gap: 0.85rem 1rem;
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .next-section-btn {
+    justify-content: space-between;
+    width: 100%;
+  }
+}
+
+
+/* Navbar logo blending & uniform region card frames */
+.brand-logo-img {
+  display: block;
+  flex-shrink: 0;
+  filter: brightness(1.06) contrast(1.08);
+  height: 2.35rem;
+  mix-blend-mode: multiply;
+  object-fit: contain;
+  width: 2.35rem;
+}
+
+@media (max-width: 900px) {
+  .sticky-nav-bar .brand-logo-img {
+    height: 2.05rem;
+    width: 2.05rem;
+  }
+}
+
+.region-grid {
+  grid-template-rows: 24rem 24rem;
+}
+
+.region-card img,
+.story-image-wrap > img,
+.grade-image img,
+.leaf-stage img {
+  object-fit: cover;
+}
+
+@media (max-width: 900px) {
+  .region-grid {
+    grid-template-rows: 21rem 21rem 21rem;
+  }
+}
+
+@media (max-width: 640px) {
+  .home-quick-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .region-card {
+    aspect-ratio: 4 / 5;
+    flex: 0 0 80vw;
+    height: auto;
   }
 }

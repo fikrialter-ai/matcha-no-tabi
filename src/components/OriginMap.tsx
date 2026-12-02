@@ -1,5 +1,5 @@
 import { japanMapData } from "../data/japanMap"
-import type { Region } from "../data/matchaData"
+import { originsPageContent, type Region } from "../data/matchaData"
 
 type OriginMapProps = {
   regions: Region[]
@@ -12,40 +12,35 @@ export function OriginMap({
   selected,
   onSelectRegion,
 }: OriginMapProps) {
+  const { mapIntro } = originsPageContent
+
   return (
     <div className="origin-map">
       <div className="map-intro">
-        <span className="map-coordinate">31°–36° LU · Kepulauan Jepang</span>
+        <span className="map-coordinate">{mapIntro.coordinate}</span>
         <div>
-          <p className="eyebrow light">Peta Asal Interaktif</p>
-          <h3>Lima daerah. Satu perjalanan rasa.</h3>
-          <p>
-            Telusuri sabuk teh Jepang dari lereng vulkanik Kirishima di Kyushu
-            hingga kaki Gunung Fuji di Shizuoka. Klik wilayah prefektur yang
-            menyala atau penanda foto di peta untuk membaca terroir, kultivar,
-            serta metode penggilingan setiap daerah.
-          </p>
+          <p className="eyebrow light">{mapIntro.eyebrow}</p>
+          <h3>{mapIntro.heading}</h3>
+          <p>{mapIntro.description}</p>
         </div>
         <div className="map-selected">
-          <span>Sedang dijelajahi</span>
+          <span>{mapIntro.selectedLabel}</span>
           <strong>
-            {selected.name}, Prefektur {selected.prefecture}
+            {selected.name}, {mapIntro.selectedPrefecturePrefix}
+            {selected.prefecture}
           </strong>
           <small className="map-selected-meta">
-            Kultivar: {selected.cultivar} · Panen {selected.harvest}
+            {mapIntro.cultivarLabel}: {selected.cultivar} · {selected.tagline}
           </small>
         </div>
       </div>
 
-      <div
-        className="map-canvas"
-        aria-label="Peta interaktif lima daerah penghasil matcha di Jepang"
-      >
+      <div className="map-canvas" aria-label={mapIntro.canvasAriaLabel}>
         <svg
           className="japan-map"
           viewBox={japanMapData.viewBox}
           role="img"
-          aria-label="Peta kepulauan Jepang dengan lima prefektur penghasil matcha"
+          aria-label={mapIntro.svgAriaLabel}
         >
           {/* Kepulauan Jepang utama */}
           <path className="map-land" d={japanMapData.backgroundPath} />
