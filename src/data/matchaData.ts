@@ -49,8 +49,6 @@ export interface QuickChapterCard {
 export interface AboutContent {
   indexNumber: string
   indexLabel: string
-  logoImage: string
-  logoAlt: string
   eyebrow: string
   headingMain: string
   headingEmphasis: string
@@ -87,7 +85,6 @@ export interface HistoryMoment {
 }
 
 export interface MapPinPosition {
-  left: string
   top: string
   align: "left" | "right"
 }
@@ -362,8 +359,6 @@ export const heroContent: HeroContent = {
 export const aboutContent: AboutContent = {
   indexNumber: "01",
   indexLabel: "Profil",
-  logoImage: "/aset/foto/logo-matcha-no-tabi.jpeg",
-  logoAlt: "Logo resmi MATCHA no TABI",
   eyebrow: "Setiap mangkuk menyimpan cerita.",
   headingMain: "About Matcha ",
   headingEmphasis: "no Tabi",
@@ -423,7 +418,7 @@ export const regions: Region[] = [
     prefectureCode: "kyoto",
     tagline: "Jantung Tradisi Matcha",
     coordinates: [135.804, 34.889],
-    mapPin: { left: "34%", top: "58%", align: "left" },
+    mapPin: { top: "45%", align: "left" },
     number: "01",
     image: "/aset/foto/daun-teh-daerah-uji.jpeg",
     intro:
@@ -449,7 +444,7 @@ export const regions: Region[] = [
     prefectureCode: "aichi",
     tagline: "Seni Kerajinan Teh",
     coordinates: [137.062, 34.863],
-    mapPin: { left: "53%", top: "77%", align: "right" },
+    mapPin: { top: "75%", align: "right" },
     number: "02",
     image: "/aset/foto/daun-teh-daerah-nishio.jpeg",
     intro:
@@ -475,7 +470,7 @@ export const regions: Region[] = [
     prefectureCode: "fukuoka",
     tagline: "Inti Sari Rasa Umami",
     coordinates: [130.558, 33.211],
-    mapPin: { left: "16%", top: "74%", align: "left" },
+    mapPin: { top: "67%", align: "left" },
     number: "03",
     image: "/aset/foto/daun-teh-daerah-yame.jpeg",
     intro:
@@ -501,7 +496,7 @@ export const regions: Region[] = [
     prefectureCode: "shizuoka",
     tagline: "Negeri Teh Jepang",
     coordinates: [138.383, 34.976],
-    mapPin: { left: "69%", top: "63%", align: "right" },
+    mapPin: { top: "54%", align: "right" },
     number: "04",
     image:
       "https://images.unsplash.com/photo-1563288486-a36b0718077c?auto=format&fit=crop&w=1400&q=85",
@@ -530,7 +525,7 @@ export const regions: Region[] = [
     prefectureCode: "kagoshima",
     tagline: "Lahir dari Tanah Vulkanik",
     coordinates: [130.763, 31.839],
-    mapPin: { left: "24%", top: "90%", align: "right" },
+    mapPin: { top: "89%", align: "left" },
     number: "05",
     image:
       "https://images.unsplash.com/photo-1679149797659-794c517b1194?auto=format&fit=crop&w=1400&q=85",

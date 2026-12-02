@@ -224,12 +224,6 @@ function App() {
               <span>{aboutContent.indexLabel}</span>
             </div>
             <div className="intro-copy">
-              <img
-                src={aboutContent.logoImage}
-                alt={aboutContent.logoAlt}
-                className="about-logo mix-blend-multiply"
-                loading="lazy"
-              />
               <p className="eyebrow">{aboutContent.eyebrow}</p>
               <h2>
                 {aboutContent.headingMain}

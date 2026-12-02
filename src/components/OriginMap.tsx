@@ -100,36 +100,38 @@ export function OriginMap({
           <span>SAMUDRA PASIFIK</span>
         </div>
 
-        {regions.map((region) => {
-          const pos = region.mapPin
-          const isActive = selected.id === region.id
-          return (
-            <button
-              className={`map-pin map-pin-${region.id} map-pin-align-${pos.align} ${
-                isActive ? "is-active" : ""
-              }`}
-              style={{ left: pos.left, top: pos.top }}
-              key={`map-btn-${region.id}`}
-              onClick={() => onSelectRegion(region.id)}
-              type="button"
-              aria-label={`Buka cerita daerah ${region.name}, Prefektur ${region.prefecture}`}
-              aria-pressed={isActive}
-            >
-              <span className="map-pin-image">
-                <img
-                  src={region.image}
-                  alt=""
-                  loading="lazy"
-                  style={{ objectPosition: region.position }}
-                />
-              </span>
-              <span className="map-pin-label">
-                <strong>{region.name}</strong>
-                <small>{region.prefecture}</small>
-              </span>
-            </button>
-          )
-        })}
+        <div className="map-pin-list">
+          {regions.map((region) => {
+            const pos = region.mapPin
+            const isActive = selected.id === region.id
+            return (
+              <button
+                className={`map-pin map-pin-${region.id} map-pin-align-${pos.align} ${
+                  isActive ? "is-active" : ""
+                }`}
+                style={{ top: pos.top }}
+                key={`map-btn-${region.id}`}
+                onClick={() => onSelectRegion(region.id)}
+                type="button"
+                aria-label={`Buka cerita daerah ${region.name}, Prefektur ${region.prefecture}`}
+                aria-pressed={isActive}
+              >
+                <span className="map-pin-image">
+                  <img
+                    src={region.image}
+                    alt=""
+                    loading="lazy"
+                    style={{ objectPosition: region.position }}
+                  />
+                </span>
+                <span className="map-pin-label">
+                  <strong>{region.name}</strong>
+                  <small>{region.prefecture}</small>
+                </span>
+              </button>
+            )
+          })}
+        </div>
       </div>
     </div>
   )
