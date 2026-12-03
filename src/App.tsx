@@ -98,7 +98,7 @@ function InnerPageHeader({ page }: { page: Exclude<Page, "home"> }) {
   return (
     <header className="inner-page-header">
       <div className="inner-page-title section-shell">
-        <p>{navigationContent.innerHeaderLabel}</p>
+        <p>{navigationContent.brandName}</p>
         <h1>{pageNames[page]}</h1>
       </div>
     </header>
@@ -202,7 +202,6 @@ function App() {
           <header className="hero" id="home">
             <div className="hero-shade" />
             <div className="hero-content section-shell">
-              <p className="eyebrow light">{heroContent.eyebrow}</p>
               <h1>
                 {heroContent.titleMain}
                 <span>
@@ -675,16 +674,15 @@ function App() {
 
             <div className="serve-layout section-shell">
               <div className="serve-video">
-                <div className="serve-video-frame">
-                  <video
-                    src={servePageContent.video.videoSrc}
-                    poster={servePageContent.video.posterImage}
-                    title={servePageContent.video.title}
-                    controls
-                    playsInline
-                    preload="metadata"
-                  />
-                </div>
+                <video
+                  src={servePageContent.video.videoSrc}
+                  title={servePageContent.video.title}
+                  width={640}
+                  height={360}
+                  controls
+                  playsInline
+                  preload="metadata"
+                />
                 <div className="video-caption">
                   <div>
                     <span>{servePageContent.video.sourceMeta}</span>
@@ -708,6 +706,24 @@ function App() {
                 ))}
               </div>
             </div>
+
+            <section className="section-shell" aria-labelledby="tasting-heading">
+              <div className="serve-tasting">
+                <div>
+                  <h2 id="tasting-heading">{servePageContent.tasting.heading}</h2>
+                  <p>{servePageContent.tasting.description}</p>
+                </div>
+                <video
+                  src={servePageContent.tasting.videoSrc}
+                  aria-labelledby="tasting-heading"
+                  width={478}
+                  height={850}
+                  controls
+                  playsInline
+                  preload="metadata"
+                />
+              </div>
+            </section>
           </section>
 
           <BrewCalculator />
@@ -724,6 +740,22 @@ function App() {
           <span>{footerContent.brandName}</span>
         </a>
         <p>{footerContent.tagline}</p>
+        {page === "origins" && (
+          <button
+            type="button"
+            className="footer-map-return"
+            aria-label="Kembali ke peta daerah"
+            title="Kembali ke peta daerah"
+            aria-controls="origin-map"
+            onClick={() => {
+              const map = document.getElementById("origin-map")
+              map?.querySelector<SVGElement>('[aria-pressed="true"]')?.focus({ preventScroll: true })
+              map?.scrollIntoView({ block: "start" })
+            }}
+          >
+            <ArrowIcon />
+          </button>
+        )}
       </footer>
 
     </main>

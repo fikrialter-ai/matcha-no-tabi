@@ -29,7 +29,7 @@ export function OriginMap({ regions, selected, onSelectRegion }: OriginMapProps)
   const highlightedId = hovered ?? focused ?? selected.id
 
   return (
-    <div className="origin-map">
+    <div className="origin-map" id="origin-map">
       <div className="map-canvas" role="group" aria-label={mapIntro.canvasAriaLabel}>
         <svg className="japan-map" viewBox={viewBox} role="group" aria-label={mapIntro.svgAriaLabel}>
           <path className="map-land" d={japanMapData.backgroundPath} />

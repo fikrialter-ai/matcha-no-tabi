@@ -20,13 +20,11 @@ export interface NavigationContent {
     label: string
     href: string
   }
-  innerHeaderLabel: string
   innerHeaderBackArrow: string
   returnHomeLabel: string
 }
 
 export interface HeroContent {
-  eyebrow: string
   titleMain: string
   titlePrefix: string
   titleEmphasis: string
@@ -215,13 +213,17 @@ export interface ServePageContent {
   intro: string
   video: {
     videoSrc: string
-    posterImage?: string
     title: string
     sourceMeta: string
     captionTitle: string
     creditNote: string
   }
   steps: ServeStep[]
+  tasting: {
+    heading: string
+    description: string
+    videoSrc: string
+  }
 }
 
 export interface FooterContent {
@@ -323,13 +325,11 @@ export const navigationContent: NavigationContent = {
     label: "Beranda",
     href: "#/home",
   },
-  innerHeaderLabel: "MATCHA no TABI · Website Teh Jepang",
   innerHeaderBackArrow: "←",
   returnHomeLabel: "Kembali ke Beranda",
 }
 
 export const heroContent: HeroContent = {
-  eyebrow: "Website Interaktif Matcha Jepang",
   titleMain: "MATCHA",
   titlePrefix: "no ",
   titleEmphasis: "TABI",
@@ -732,11 +732,10 @@ export const servePageContent: ServePageContent = {
   intro:
     "Gunakan air hangat bersuhu 70–80°C dan hindari air mendidih 100°C agar rasa manis serta umami alami daun teh tidak tertutup rasa pahit. Untuk secangkir usucha klasik, siapkan sekitar 2 gram matcha dan 70 ml air hangat.",
   video: {
-    videoSrc: "/aset/vidio/TUTORIAL%20MINUM%20MATCHA%20.mp4",
-    posterImage: "/aset/foto/foto-kedua-matcha-ceremonial.jpeg",
-    title: "Video tutorial cara menyeduh dan menikmati matcha",
+    videoSrc: "/aset/vidio/cara-buat-matcha.mp4",
+    title: "Video tutorial cara menyeduh matcha",
     sourceMeta: "Video Panduan · MATCHA no TABI",
-    captionTitle: "Cara Menyeduh & Menikmati Matcha dengan Chasen",
+    captionTitle: "Cara Menyeduh Matcha dengan Chasen",
     creditNote: "Dokumentasi tutorial penyajian tradisional matcha Jepang",
   },
   steps: [
@@ -765,6 +764,12 @@ export const servePageContent: ServePageContent = {
         "Angkat chasen perlahan dari tengah chawan setelah satu putaran lembut untuk merapikan busa, lalu nikmati selagi hangat.",
     },
   ],
+  tasting: {
+    heading: "Cara Menikmati Matcha",
+    description:
+      "Setelah busa terbentuk, letakkan chasen dan angkat chawan dengan kedua tangan. Hirup aromanya, lalu teguk perlahan. Perhatikan bagaimana rasa umami dan sedikit pahitnya terasa setelah tegukan pertama.",
+    videoSrc: "/aset/vidio/TUTORIAL%20MINUM%20MATCHA%20.mp4",
+  },
 }
 
 export const footerContent: FooterContent = {
