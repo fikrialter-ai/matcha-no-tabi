@@ -6,8 +6,6 @@ import {
   gradeComparisonTable,
   gradesPageContent,
   heroContent,
-  historyMoments,
-  historyPageContent,
   matchaGrades,
   navigationContent,
   originsPageContent,
@@ -17,10 +15,12 @@ import {
   regionDetailTabsContent,
   regions,
   servePageContent,
+  surabayaShops,
   validPages,
   type Page,
 } from "./data/matchaData"
 import { OriginMap } from "./components/OriginMap"
+import { HistoryTimeline } from "./components/HistoryTimeline"
 import { MatchaMixer } from "./components/MatchaMixer"
 import { BrewCalculator } from "./components/BrewCalculator"
 import { BrandLogo } from "./components/BrandLogo"
@@ -252,7 +252,24 @@ function App() {
             </div>
           </section>
 
-          <MatchaProcess />
+          <section className="surabaya-guide" aria-labelledby="surabaya-heading">
+            <div className="section-shell">
+              <header>
+                <p className="eyebrow light">Rekomendasi kedai</p>
+                <h2 id="surabaya-heading">Matcha di Surabaya</h2>
+              </header>
+              <ul className="shop-branches">
+                {surabayaShops.map((shop) => (
+                  <li key={shop.href}>
+                    <a href={shop.href}>
+                      <strong>{shop.name}</strong>
+                      <span>Lihat lokasi <ArrowIcon /></span>
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </section>
 
           <SectionNextBanner page="home" />
         </>
@@ -260,47 +277,7 @@ function App() {
 
       {page === "history" && (
         <>
-          <section className="history" id="history">
-            <div className="history-visual">
-              <img
-                src={historyPageContent.visualImage}
-                alt={historyPageContent.visualAlt}
-              />
-              <p>{historyPageContent.visualCaption}</p>
-            </div>
-            <div className="history-content">
-              <p className="eyebrow light">{historyPageContent.eyebrow}</p>
-              <h2>{historyPageContent.heading}</h2>
-              <p className="history-lead">{historyPageContent.lead}</p>
-              <div className="timeline">
-                {historyMoments.map((moment) => (
-                  <article className="timeline-item" key={moment.id}>
-                    <div className="timeline-marker" />
-                    <div className="timeline-meta">
-                      <strong>{moment.year}</strong>
-                      {moment.place && <span>{moment.place}</span>}
-                    </div>
-                    <div>
-                      <h3>{moment.title}</h3>
-                      <p>{moment.text}</p>
-                    </div>
-                  </article>
-                ))}
-              </div>
-              <aside className="history-note">
-                <img
-                  src={historyPageContent.keyFigure.image}
-                  alt={historyPageContent.keyFigure.imageAlt}
-                  loading="lazy"
-                />
-                <div>
-                  <span>{historyPageContent.keyFigure.meta}</span>
-                  <h3>{historyPageContent.keyFigure.name}</h3>
-                  <p>{historyPageContent.keyFigure.bio}</p>
-                </div>
-              </aside>
-            </div>
-          </section>
+          <HistoryTimeline />
 
           <div className="next-banner-surface">
             <SectionNextBanner page="history" />

@@ -54,8 +54,6 @@ export interface AboutContent {
 }
 
 export interface KeyFigure {
-  image: string
-  imageAlt: string
   meta: string
   name: string
   bio: string
@@ -63,9 +61,6 @@ export interface KeyFigure {
 }
 
 export interface HistoryPageContent {
-  visualImage: string
-  visualAlt: string
-  visualCaption: string
   eyebrow: string
   heading: string
   lead: string
@@ -77,7 +72,18 @@ export interface HistoryMoment {
   year: string
   place: string
   title: string
+  summary: string
   text: string
+  artwork?: {
+    src: string
+    stamp?: { src: string; credit: string; source: string }
+    title: string
+    caption: string
+    alt: string
+    credit: string
+    source?: string
+    license?: { label: string; url: string; changes: string }
+  }
 }
 
 export interface RegionFlavorScore {
@@ -378,17 +384,10 @@ export const aboutContent: AboutContent = {
 }
 
 export const historyPageContent: HistoryPageContent = {
-  visualImage:
-    "https://images.unsplash.com/photo-1765035058192-edd7ee3e0df0?auto=format&fit=crop&w=1500&q=85",
-  visualAlt: "Upacara minum teh tradisional Jepang",
-  visualCaption: "Chanoyu, jalan teh Jepang",
   eyebrow: "Jejak Sejarah",
   heading: "Perjalanan Seribu Tahun Matcha",
   lead: "Matcha menyimpan perjalanan lintas abad yang panjang. Berawal dari tradisi teh padat di Tiongkok, tumbuh dalam ketenangan biara Zen dan kebun berkabut Uji di Jepang, hingga hadir sebagai bagian gaya hidup sehari-hari di seluruh dunia.",
   keyFigure: {
-    image:
-      "https://upload.wikimedia.org/wikipedia/commons/5/5c/Myoan-Eisai-Kennin-ji-Portrait.png",
-    imageAlt: "Lukisan potret biksu Zen Myōan Eisai",
     meta: "Tokoh Kunci · 1141–1215 M",
     name: "Myōan Eisai (明菴栄西)",
     bio: "Myōan Eisai adalah biksu Buddha Zen asal Jepang yang berperan besar dalam sejarah awal matcha. Pada tahun 1191, sepulang mendalami ajaran Zen di Tiongkok, Eisai membawa benih teh berkualitas beserta cara menyajikan teh bubuk kocok yang kelak melahirkan budaya teh Jepang.",
@@ -530,61 +529,149 @@ export const regions: Region[] = [
   },
 ]
 
+export const surabayaShops = [
+  { name: "Kara Kara Matcha", href: "https://share.google/9e712GqrlRN3d9Z7g" },
+  { name: "Zencha House", href: "https://share.google/vqr8MyjVKA9KhN0vo" },
+  { name: "Amakute", href: "https://share.google/XGQQHoBqYFF4VvmJs" },
+  { name: "Kamogawa Matcha", href: "https://share.google/vMoeEpKk8Ault2t6l" },
+]
+
 export const historyMoments: HistoryMoment[] = [
   {
     id: "tang",
+    artwork: {
+      src: "/aset/sejarah/01-tang-dancha.webp",
+      title: "Penggiling teh Dinasti Tang",
+      caption: "Roda bergerigi pada penggiling dari Kuil Famen, Tiongkok, digunakan untuk menghaluskan teh.",
+      alt: "Penggiling teh dengan roda bergerigi dari koleksi Kuil Famen.",
+      credit: "G41rn8 · Wikimedia Commons",
+      source: "https://commons.wikimedia.org/wiki/File:Famen_Si_May_2007_071.jpg",
+      license: {
+        label: "CC BY-SA 4.0",
+        url: "https://creativecommons.org/licenses/by-sa/4.0/",
+        changes: "Versi prangko diberi bingkai dan penyesuaian warna.",
+      },
+    },
     year: "618–907 M",
     place: "Tiongkok · Dinasti Tang",
     title: "Awal Mula Teh Padat",
+    summary: "Teh dicetak seperti bata agar mudah dibawa dalam perjalanan dagang.",
     text: "Sejarah teh bubuk berakar di Tiongkok pada masa Dinasti Tang. Daun teh dikukus lalu dipadatkan menjadi bata agar mudah disimpan dan dibawa berdagang. Sebelum diminum, teh dipanggang, digiling halus, dan direbus bersama air. Cara ini menjadi cikal bakal tradisi menikmati daun teh secara utuh.",
   },
   {
     id: "heian",
+    artwork: {
+      src: "/aset/sejarah/02-heian-kentoshi.webp",
+      title: "Kapal utusan Kentōshi",
+      caption: "Replika di Nara memperlihatkan bentuk kapal yang membawa utusan Jepang ke Tiongkok.",
+      alt: "Replika kapal Kentōshi berwarna merah dengan tiang layar di Nara.",
+      credit: "Saigen Jiro · Wikimedia Commons · CC0",
+      source: "https://commons.wikimedia.org/wiki/File:Kentoshi_Ship_in_Nara_Palace_Site_Historical_Park.jpg",
+    },
     year: "Awal Abad ke-9",
     place: "Jepang · Era Heian",
     title: "Benih Teh Pertama Tiba di Jepang",
+    summary: "Di Jepang, teh mula-mula dinikmati di lingkungan istana dan biara.",
     text: "Biksu Saichō dan Kūkai pulang dari perjalanan belajar di Tiongkok dengan membawa biji teh. Pada tahun 815, biksu Eichū tercatat menyajikan teh hangat untuk Kaisar Saga. Di masa itu, teh masih menjadi sajian langka khusus kalangan istana dan biara.",
   },
   {
     id: "song",
+    artwork: {
+      src: "/aset/sejarah/03-song-diancha.webp",
+      title: "Cawan teh Jian",
+      caption: "Tiongkok, abad ke-12–13. Glasir besi membentuk guratan halus pada cawan.",
+      alt: "Cawan Jian dengan guratan pada permukaan glasir gelap.",
+      credit: "The Met · Public Domain",
+      source: "https://www.metmuseum.org/art/collection/search/52601",
+    },
     year: "960–1279 M",
     place: "Tiongkok · Dinasti Song",
     title: "Lahirnya Metode Teh Kocok",
+    summary: "Teh bubuk dikocok bersama air panas hingga berbusa di dalam chawan.",
     text: "Pada masa Dinasti Song, cara menyeduh teh bubuk berkembang pesat: daun teh kering digiling halus, lalu dikocok bersama air panas di dalam chawan menggunakan pengocok bambu hingga berbusa lembut. Teknik ini menjadi leluhur langsung gerakan chasen masa kini.",
   },
   {
     id: "eisai",
+    artwork: {
+      src: "/aset/sejarah/04-kamakura-eisai.webp",
+      title: "Potret Myōan Eisai",
+      caption: "Kennin-ji, Jepang. Eisai duduk bersila di kursi kepala biara.",
+      alt: "Lukisan Myōan Eisai duduk bersila sambil memegang tongkat.",
+      credit: "Wikimedia Commons · Public Domain",
+      source: "https://commons.wikimedia.org/wiki/File:Myoan-Eisai-Kennin-ji-Portrait.png",
+    },
     year: "1191 M",
     place: "Kyoto & Kamakura · Jepang",
     title: "Myōan Eisai Membawa Tradisi Matcha",
+    summary: "Eisai pulang ke Jepang membawa benih teh dan cara menyeduh teh bubuk.",
     text: "Biksu Zen Myōan Eisai kembali dari Tiongkok membawa benih teh pilihan dan metode penyajian teh bubuk. Lewat catatannya Kissa Yōjōki (1211), ia memperkenalkan teh sebagai minuman yang menjaga kesehatan tubuh dan menenangkan fokus pikiran.",
   },
   {
     id: "uji-samurai",
+    artwork: {
+      src: "/aset/sejarah/05-uji-tea-fields.webp",
+      title: "Jembatan dan dedalu di Sungai Uji",
+      caption: "Lukisan layar lipat Willows and Bridge dari awal abad ke-17 menghadirkan lanskap Uji, Kyoto.",
+      alt: "Lukisan layar lipat Jepang dengan jembatan, sungai, dan pohon dedalu.",
+      credit: "The Met · Public Domain",
+      source: "https://www.metmuseum.org/art/collection/search/53241",
+    },
     year: "Abad ke-13–14",
     place: "Toganoo & Uji · Kyoto",
     title: "Tumbuhnya Kebun Teh di Uji",
+    summary: "Dari Toganoo, kebun teh menyebar ke perbukitan Uji.",
     text: "Benih teh mulai ditanam di Toganoo oleh biksu Myōe lalu menyebar ke perbukitan berkabut di Uji. Sejak itu, tradisi minum matcha berkembang luas di kalangan biara, bangsawan, hingga para samurai.",
   },
   {
     id: "chanoyu",
+    artwork: {
+      src: "/aset/sejarah/06-chanoyu-rikyu.webp",
+      title: "Cawan Raku hitam",
+      caption: "Chawan dari Jepang ini dibuat pada awal abad ke-17. Glasir hitam menyelimuti dinding cawan hingga mendekati kakinya.",
+      alt: "Chawan Raku hitam dengan bibir sedikit bergelombang.",
+      credit: "The Met · Public Domain",
+      source: "https://www.metmuseum.org/art/collection/search/62898",
+    },
     year: "Abad ke-16",
     place: "Sakai & Kyoto · Jepang",
     title: "Seni Chanoyu dan Teknik Peneduhan",
+    summary: "Chanoyu berkembang di ruang teh, sementara petani Uji mulai menaungi daun sebelum panen.",
     text: "Master teh Sen no Rikyū menyempurnakan upacara minum teh (chanoyu) dengan semangat kesederhanaan dan ketenangan. Di masa yang sama, petani Uji menemukan teknik menaungi kebun teh sebelum panen yang melahirkan rasa umami khas matcha Jepang.",
   },
   {
     id: "modern-export",
+    artwork: {
+      src: "/aset/sejarah/07-ishiusu-global.webp",
+      title: "Pengolahan teh di Ashikubo",
+      caption: "Jepang, 1907. Dua pandangan stereograf memperlihatkan pekerja menggulung daun teh dengan tangan.",
+      alt: "Sepasang foto stereograf pekerja di pabrik teh Ashikubo.",
+      credit: "H.C. White Co. · Library of Congress",
+      source: "https://www.loc.gov/item/2020634482/",
+    },
     year: "Abad ke-19–20",
     place: "Jepang ke Dunia",
     title: "Dari Tradisi Menuju Dunia",
+    summary: "Jalur perdagangan baru membawa teh hijau Jepang ke mancanegara.",
     text: "Pembukaan jalur perdagangan pada era Meiji serta hadirnya inovasi pengolahan teh membuat teh hijau Jepang dikenal hingga mancanegara, sembari tetap menjaga akar budaya tradisionalnya.",
   },
   {
     id: "global-lifestyle",
+    artwork: {
+      src: "/aset/foto/foto-matcha-modern.jpeg",
+      stamp: {
+        src: "/aset/sejarah/08-modern-matcha.webp",
+        credit: "Foto prangko: Brücke-Osteuropa · CC0",
+        source: "https://commons.wikimedia.org/wiki/File:Matcha_tea.JPG",
+      },
+      title: "Matcha dengan marshmallow panggang",
+      caption: "Sereal berbentuk bintang dan tusukan marshmallow melengkapi sajian matcha ini.",
+      alt: "Segelas matcha dengan sereal berbentuk bintang dan tiga marshmallow panggang.",
+      credit: "Dokumentasi pribadi",
+    },
     year: "Abad ke-21",
     place: "Gaya Hidup Sehari-hari",
     title: "Matcha di Keseharian Modern",
+    summary: "Matcha hadir dalam seduhan usucha, segelas latte, hingga es krim.",
     text: "Kini matcha dinikmati di seluruh penjuru dunia. Selain diseduh murni dengan air hangat sebagai usucha, karakter rasanya hadir akrab lewat matcha latte, minuman buah dingin, es krim, hingga aneka kue dan pastry.",
   },
 ]
