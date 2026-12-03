@@ -198,8 +198,8 @@ export function MatchaMixer() {
           <h2 id="mixer-heading">Racik sajian matchamu</h2>
         </div>
         <p className="heading-note">
-          Padukan dasar matcha dengan suhu dan bahan pilihan—seperti stroberi
-          segar, mangga, atau gula aren—lalu lihat lapisan visual dan takaran
+          Padukan dasar matcha dengan suhu dan bahan pilihan, seperti stroberi
+          segar, mangga, atau gula aren, lalu lihat lapisan visual dan takaran
           resepnya secara langsung.
         </p>
       </div>
@@ -283,7 +283,7 @@ export function MatchaMixer() {
                 }}
               >
                 <strong>Hangat (Hot)</strong>
-                <small>Disajikan dalam mangkuk chawan keramik tradisional</small>
+                <small>Disajikan dalam chawan keramik tradisional</small>
               </button>
             </div>
           </div>
@@ -364,7 +364,7 @@ export function MatchaMixer() {
                   <clipPath id="clip-iced-glass">
                     <path d="M88 64 L232 64 L214 344 Q212 356 198 356 L122 356 Q108 356 106 344 Z" />
                   </clipPath>
-                  {/* Bentuk dalam mangkuk chawan (hot) */}
+                  {/* Bentuk dalam chawan (hot) */}
                   <clipPath id="clip-hot-chawan">
                     <path d="M58 118 L262 118 Q258 262 214 304 Q196 316 160 316 Q124 316 106 304 Q62 262 58 118 Z" />
                   </clipPath>

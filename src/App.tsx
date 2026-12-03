@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react"
+import { useEffect, useState, type MouseEvent } from "react"
 import {
   aboutContent,
   defaultRegionId,
@@ -27,6 +27,13 @@ import { BrandLogo } from "./components/BrandLogo"
 
 type RegionTabId = "history" | "terroir" | "process"
 
+function scrollToPageTop(event: MouseEvent<HTMLAnchorElement>) {
+  if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return
+  event.preventDefault()
+  // The root scroll behavior also respects the reduced-motion preference.
+  window.scrollTo({ top: 0 })
+}
+
 const ArrowIcon = ({ down = false }: { down?: boolean }) => (
   <svg
     aria-hidden="true"
@@ -46,10 +53,6 @@ function SiteNav({
   overlay?: boolean
   scrolled?: boolean
 }) {
-  const cta = overlay
-    ? navigationContent.overlayCta
-    : navigationContent.innerCta
-
   return (
     <div
       className={`sticky-nav-bar ${overlay ? "is-overlay" : "is-inner"} ${
@@ -73,6 +76,7 @@ function SiteNav({
             <a
               key={item.id}
               href={`#/${item.id}`}
+              onClick={currentPage === item.id ? scrollToPageTop : undefined}
               className={currentPage === item.id ? "is-current" : ""}
               aria-current={currentPage === item.id ? "page" : undefined}
             >
@@ -80,9 +84,11 @@ function SiteNav({
             </a>
           ))}
         </div>
-        <a className="nav-cta" href={cta.href}>
-          <span>{cta.label}</span> <ArrowIcon />
-        </a>
+        {!overlay && (
+          <a className="nav-cta" href={navigationContent.innerCta.href}>
+            <span>{navigationContent.innerCta.label}</span> <ArrowIcon />
+          </a>
+        )}
       </nav>
     </div>
   )
@@ -92,7 +98,7 @@ function InnerPageHeader({ page }: { page: Exclude<Page, "home"> }) {
   return (
     <header className="inner-page-header">
       <div className="inner-page-title section-shell">
-        <p>{navigationContent.innerHeaderJournalLabel}</p>
+        <p>{navigationContent.innerHeaderLabel}</p>
         <h1>{pageNames[page]}</h1>
       </div>
     </header>
@@ -132,7 +138,7 @@ function SectionNextBanner({ page }: { page: Page }) {
         <strong>{next.label}</strong>
       </div>
       <a className="next-section-btn" href={next.href}>
-        <span>Buka Bagian</span> <ArrowIcon />
+        <span>{page === "serve" ? navigationContent.returnHomeLabel : "Buka Bagian"}</span> <ArrowIcon />
       </a>
     </nav>
   )
@@ -149,7 +155,6 @@ function App() {
   const [activeRegionTab, setActiveRegionTab] =
     useState<RegionTabId>("history")
   const [scrolled, setScrolled] = useState(false)
-  const [showBackTop, setShowBackTop] = useState(false)
 
   const selected =
     regions.find((region) => region.id === selectedId) ?? regions[0]
@@ -175,9 +180,7 @@ function App() {
 
   useEffect(() => {
     const onScroll = () => {
-      const y = window.scrollY
-      setScrolled(y > 36)
-      setShowBackTop(y > 420)
+      setScrolled(window.scrollY > 36)
     }
     onScroll()
     window.addEventListener("scroll", onScroll, { passive: true })
@@ -323,10 +326,7 @@ function App() {
               onSelectRegion={selectRegion}
             />
 
-            <div className="map-instruction">
-              <span className="map-pulse" aria-hidden="true" />
-              {originsPageContent.mapInstruction}
-            </div>
+            <p className="map-instruction">{originsPageContent.mapInstruction}</p>
 
             <div className="region-grid">
               {regions.map((region) => (
@@ -724,21 +724,8 @@ function App() {
           <span>{footerContent.brandName}</span>
         </a>
         <p>{footerContent.tagline}</p>
-        <a href={footerContent.backTopHref} className="back-top">
-          {footerContent.backTopLabel} <span>{footerContent.backTopArrow}</span>
-        </a>
       </footer>
 
-      {showBackTop && (
-        <button
-          type="button"
-          className="floating-back-top"
-          aria-label="Kembali ke bagian atas halaman"
-          onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
-        >
-          ↑
-        </button>
-      )}
     </main>
   )
 }

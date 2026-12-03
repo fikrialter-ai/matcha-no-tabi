@@ -1,3 +1,4 @@
+import { useState } from "react"
 import { japanMapData } from "../data/japanMap"
 import { originsPageContent, type Region } from "../data/matchaData"
 
@@ -7,15 +8,88 @@ type OriginMapProps = {
   onSelectRegion: (id: string) => void
 }
 
-export function OriginMap({
-  regions,
-  selected,
-  onSelectRegion,
-}: OriginMapProps) {
+// A crop in the original SVG projection. The northern coast leaves the frame at the top.
+const viewBox = "-85 285 555 400"
+// Label positions in the same projection as the pins, in the surrounding sea.
+const labelPositions = {
+  uji: { x: 216, y: 443, anchor: "end" },
+  nishio: { x: 294, y: 567, anchor: "start" },
+  shizuoka: { x: 366, y: 531, anchor: "start" },
+  yame: { x: 24, y: 550, anchor: "end" },
+  kirishima: { x: 37, y: 618, anchor: "end" },
+} as const
+const teaRoute = (["kirishima", "yame", "uji", "nishio", "shizuoka"] as const)
+  .map((id) => japanMapData.pins[id].join(","))
+  .join(" ")
+
+export function OriginMap({ regions, selected, onSelectRegion }: OriginMapProps) {
   const { mapIntro } = originsPageContent
+  const [hovered, setHovered] = useState<string>()
+  const [focused, setFocused] = useState<string>()
+  const highlightedId = hovered ?? focused ?? selected.id
 
   return (
     <div className="origin-map">
+      <div className="map-canvas" role="group" aria-label={mapIntro.canvasAriaLabel}>
+        <svg className="japan-map" viewBox={viewBox} role="group" aria-label={mapIntro.svgAriaLabel}>
+          <path className="map-land" d={japanMapData.backgroundPath} />
+          <polyline className="map-tea-belt" points={teaRoute} fill="none" />
+          {regions.map((region) => {
+            const [x, y] = japanMapData.pins[region.id]
+            const label = labelPositions[region.id]
+            const name = `Buka cerita daerah ${region.name}, Prefektur ${region.prefecture}`
+            return (
+              <g
+                key={region.id}
+                className={`map-pref-group ${highlightedId === region.id ? "is-highlighted" : ""}`}
+                role="button"
+                tabIndex={0}
+                aria-label={name}
+                aria-pressed={selected.id === region.id}
+                onMouseEnter={() => setHovered(region.id)}
+                onMouseLeave={() => setHovered(undefined)}
+                onFocus={() => setFocused(region.id)}
+                onBlur={() => setFocused(undefined)}
+                onClick={() => onSelectRegion(region.id)}
+                onKeyDown={(event) => {
+                  if (event.key === "Enter" || event.key === " ") {
+                    event.preventDefault()
+                    if (!event.repeat) onSelectRegion(region.id)
+                  }
+                }}
+              >
+                <title>{name}</title>
+                <path className="map-prefecture" d={japanMapData.prefecturePaths[region.id]} />
+                <line
+                  className="map-label-line"
+                  x1={x}
+                  y1={y - 6}
+                  x2={label.x + (label.anchor === "start" ? -5 : 5)}
+                  y2={label.y}
+                />
+                <text
+                  className="map-region-name"
+                  x={label.x}
+                  y={label.y}
+                  textAnchor={label.anchor}
+                  dominantBaseline="central"
+                >
+                  {region.name}
+                </text>
+                <g transform={`translate(${x} ${y})`}>
+                  <circle className="map-touch-target" r="17" cy="-5" />
+                  <path className="map-location-pin" d="M0 0C-2 -3 -8 -8 -8 -13a8 8 0 1 1 16 0C8 -8 2 -3 0 0Z" />
+                  <circle className="map-pin-core" cy="-13" r="2.6" />
+                </g>
+              </g>
+            )
+          })}
+        </svg>
+        <div className="map-compass" aria-hidden="true">
+          <span>{mapIntro.seaLeft}</span>
+          <span>{mapIntro.seaRight}</span>
+        </div>
+      </div>
       <div className="map-intro">
         <span className="map-coordinate">{mapIntro.coordinate}</span>
         <div>
@@ -32,105 +106,6 @@ export function OriginMap({
           <small className="map-selected-meta">
             {mapIntro.cultivarLabel}: {selected.cultivar} · {selected.tagline}
           </small>
-        </div>
-      </div>
-
-      <div className="map-canvas" aria-label={mapIntro.canvasAriaLabel}>
-        <svg
-          className="japan-map"
-          viewBox={japanMapData.viewBox}
-          role="img"
-          aria-label={mapIntro.svgAriaLabel}
-        >
-          {/* Kepulauan Jepang utama */}
-          <path className="map-land" d={japanMapData.backgroundPath} />
-
-          {/* Garis penghubung halus dari titik koordinat asli ke tiap kota teh */}
-          <polyline
-            className="map-tea-belt"
-            points="80.8,627.6 73.9,570.4 251,500.3 293.5,501.4 338.1,496.7"
-            fill="none"
-          />
-
-          {/* Prefektur penghasil matcha yang bisa diklik langsung */}
-          {regions.map((region) => {
-            const d =
-              japanMapData.prefecturePaths[
-                region.id as keyof typeof japanMapData.prefecturePaths
-              ]
-            const coord =
-              japanMapData.pins[region.id as keyof typeof japanMapData.pins]
-            const isActive = selected.id === region.id
-            return (
-              <g
-                key={`pref-${region.id}`}
-                className={`map-pref-group ${isActive ? "is-active" : ""}`}
-                onClick={() => onSelectRegion(region.id)}
-              >
-                {d && (
-                  <path
-                    className={`map-prefecture ${isActive ? "is-active" : ""}`}
-                    d={d}
-                  >
-                    <title>
-                      {region.name} ({region.prefecture})
-                    </title>
-                  </path>
-                )}
-                {coord && (
-                  <g transform={`translate(${coord[0]}, ${coord[1]})`}>
-                    {isActive && (
-                      <circle className="map-anchor-ring" r="11" cx="0" cy="0" />
-                    )}
-                    <circle
-                      className={`map-anchor-dot ${isActive ? "is-active" : ""}`}
-                      r={isActive ? "5" : "3.8"}
-                      cx="0"
-                      cy="0"
-                    />
-                  </g>
-                )}
-              </g>
-            )
-          })}
-        </svg>
-
-        <div className="map-compass" aria-hidden="true">
-          <span>LAUT JEPANG</span>
-          <span>SAMUDRA PASIFIK</span>
-        </div>
-
-        <div className="map-pin-list">
-          {regions.map((region) => {
-            const pos = region.mapPin
-            const isActive = selected.id === region.id
-            return (
-              <button
-                className={`map-pin map-pin-${region.id} map-pin-align-${pos.align} ${
-                  isActive ? "is-active" : ""
-                }`}
-                style={{ top: pos.top }}
-                key={`map-btn-${region.id}`}
-                onClick={() => onSelectRegion(region.id)}
-                type="button"
-                aria-label={`Buka cerita daerah ${region.name}, Prefektur ${region.prefecture}`}
-                aria-pressed={isActive}
-              >
-                <span className="map-pin-image">
-                  <img
-                    src={region.image}
-                    alt=""
-                    loading="lazy"
-                    style={{ objectPosition: region.position }}
-                  />
-                </span>
-                <span className="map-pin-label">
-                  <strong>{region.name}</strong>
-                  <small>{region.prefecture}</small>
-                </span>
-              </button>
-            )
-          })}
         </div>
       </div>
     </div>

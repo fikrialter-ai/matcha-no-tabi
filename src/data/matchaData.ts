@@ -1,3 +1,5 @@
+import type { japanMapData } from "./japanMap"
+
 export type Page = "home" | "history" | "origins" | "grades" | "serve"
 
 export interface NavItem {
@@ -14,17 +16,13 @@ export interface NavigationContent {
   brandName: string
   brandHref: string
   items: NavItem[]
-  overlayCta: {
-    label: string
-    href: string
-  }
   innerCta: {
     label: string
     href: string
   }
-  innerHeaderJournalLabel: string
+  innerHeaderLabel: string
   innerHeaderBackArrow: string
-  innerHeaderBackLabel: string
+  returnHomeLabel: string
 }
 
 export interface HeroContent {
@@ -84,11 +82,6 @@ export interface HistoryMoment {
   text: string
 }
 
-export interface MapPinPosition {
-  top: string
-  align: "left" | "right"
-}
-
 export interface RegionFlavorScore {
   umami: number
   sweet: number
@@ -97,13 +90,12 @@ export interface RegionFlavorScore {
 }
 
 export interface Region {
-  id: string
+  id: keyof typeof japanMapData.pins
   name: string
   prefecture: string
   prefectureCode: string
   tagline: string
   coordinates: [number, number] // [lon, lat]
-  mapPin: MapPinPosition
   number: string
   image: string
   position?: string
@@ -237,9 +229,6 @@ export interface FooterContent {
   brandMark: string
   brandName: string
   tagline: string
-  backTopHref: string
-  backTopLabel: string
-  backTopArrow: string
 }
 
 export interface NextSectionAction {
@@ -330,36 +319,32 @@ export const navigationContent: NavigationContent = {
     { id: "grades", label: "Jenis" },
     { id: "serve", label: "Sajikan" },
   ],
-  overlayCta: {
-    label: "Jelajahi",
-    href: "#/origins",
-  },
   innerCta: {
     label: "Beranda",
     href: "#/home",
   },
-  innerHeaderJournalLabel: "MATCHA no TABI · Jurnal Teh Jepang",
+  innerHeaderLabel: "MATCHA no TABI · Website Teh Jepang",
   innerHeaderBackArrow: "←",
-  innerHeaderBackLabel: "Kembali ke Beranda",
+  returnHomeLabel: "Kembali ke Beranda",
 }
 
 export const heroContent: HeroContent = {
-  eyebrow: "Jurnal Interaktif Matcha Jepang",
+  eyebrow: "Website Interaktif Matcha Jepang",
   titleMain: "MATCHA",
   titlePrefix: "no ",
   titleEmphasis: "TABI",
-  tagline: "Menelusuri Jepang, Satu Mangkuk Matcha Setiap Waktu",
+  tagline: "Menelusuri Jepang, Satu Chawan Matcha Setiap Waktu",
   description:
     "Mengenal sejarah panjang, lima daerah penghasil terbaik di Jepang, hingga cara menyeduh matcha sendiri dengan nikmat.",
   ctaLabel: "Mulai Menjelajah",
   ctaHref: "#/origins",
-  caption: "Uji, Kyoto — 34.889° LU",
+  caption: "Uji, Kyoto · 34.889° LU",
 }
 
 export const aboutContent: AboutContent = {
   indexNumber: "01",
   indexLabel: "Profil",
-  eyebrow: "Setiap mangkuk menyimpan cerita.",
+  eyebrow: "Setiap chawan menyimpan cerita.",
   headingMain: "About Matcha ",
   headingEmphasis: "no Tabi",
   lead: "MATCHA no TABI adalah website interaktif yang mengajakmu mengenal sejarah, asal-usul, dan budaya di balik matcha. Di sini, kamu bisa melihat matcha bukan sekadar minuman hijau biasa, melainkan bagian dari tradisi Jepang yang sudah bertahan berabad-abad.",
@@ -396,7 +381,7 @@ export const historyPageContent: HistoryPageContent = {
   visualImage:
     "https://images.unsplash.com/photo-1765035058192-edd7ee3e0df0?auto=format&fit=crop&w=1500&q=85",
   visualAlt: "Upacara minum teh tradisional Jepang",
-  visualCaption: "Chanoyu — jalan teh Jepang",
+  visualCaption: "Chanoyu, jalan teh Jepang",
   eyebrow: "Jejak Sejarah",
   heading: "Perjalanan Seribu Tahun Matcha",
   lead: "Matcha menyimpan perjalanan lintas abad yang panjang. Berawal dari tradisi teh padat di Tiongkok, tumbuh dalam ketenangan biara Zen dan kebun berkabut Uji di Jepang, hingga hadir sebagai bagian gaya hidup sehari-hari di seluruh dunia.",
@@ -418,7 +403,6 @@ export const regions: Region[] = [
     prefectureCode: "kyoto",
     tagline: "Jantung Tradisi Matcha",
     coordinates: [135.804, 34.889],
-    mapPin: { top: "45%", align: "left" },
     number: "01",
     image: "/aset/foto/daun-teh-daerah-uji.jpeg",
     intro:
@@ -431,7 +415,7 @@ export const regions: Region[] = [
     powder:
       "Umami mendalam, manis alami, tekstur halus dengan aftertaste panjang. Paling pas dinikmati sebagai seduhan murni (usucha maupun koicha) atau matcha latte premium.",
     milling:
-      "Menggunakan metode peneduhan tradisional bernama Honzu—atap alami dari alang-alang dan jerami untuk menyaring sinar matahari sebelum panen. Daun dikukus, dikeringkan tanpa digulung menjadi tencha, lalu digiling perlahan dengan batu granit tradisional (ishi-usu).",
+      "Menggunakan metode peneduhan tradisional bernama Honzu, atap alami dari alang-alang dan jerami untuk menyaring sinar matahari sebelum panen. Daun dikukus, dikeringkan tanpa digulung menjadi tencha, lalu digiling perlahan dengan batu granit tradisional (ishi-usu).",
     cultivar: "Asahi · Samidori · Ujihikari",
     taste: "Umami Kompleks · Lembut",
     harvest: "Jantung Tradisi Matcha",
@@ -444,7 +428,6 @@ export const regions: Region[] = [
     prefectureCode: "aichi",
     tagline: "Seni Kerajinan Teh",
     coordinates: [137.062, 34.863],
-    mapPin: { top: "75%", align: "right" },
     number: "02",
     image: "/aset/foto/daun-teh-daerah-nishio.jpeg",
     intro:
@@ -457,7 +440,7 @@ export const regions: Region[] = [
     powder:
       "Umami lembut yang tahan lama, rasa seimbang, dan aroma elegan. Fleksibel untuk dinikmati sebagai seduhan murni maupun racikan matcha latte.",
     milling:
-      "Menerapkan teknik peneduhan Tanashiki (struktur pelindung di atas kebun). Daun dikeringkan dengan metode bergaya Mikawa sebelum digiling perlahan menggunakan batu granit khas Okazaki—sebuah standar kerajinan yang diakui dalam perlindungan indikasi geografis Jepang.",
+      "Menerapkan teknik peneduhan Tanashiki (struktur pelindung di atas kebun). Daun dikeringkan dengan metode bergaya Mikawa sebelum digiling perlahan menggunakan batu granit khas Okazaki, sebuah standar kerajinan yang diakui dalam perlindungan indikasi geografis Jepang.",
     cultivar: "Samidori · Yabukita · Okumidori",
     taste: "Umami Seimbang · Elegan",
     harvest: "Seni Kerajinan Teh",
@@ -470,11 +453,10 @@ export const regions: Region[] = [
     prefectureCode: "fukuoka",
     tagline: "Inti Sari Rasa Umami",
     coordinates: [130.558, 33.211],
-    mapPin: { top: "67%", align: "left" },
     number: "03",
     image: "/aset/foto/daun-teh-daerah-yame.jpeg",
     intro:
-      "Terletak di Prefektur Fukuoka, Pulau Kyushu, Yame terkenal sebagai penghasil teh kelas atas—terutama gyokuro. Keahlian tinggi dalam menaungi tanaman teh menjadikan matcha asal Yame punya karakter manis alami yang khas.",
+      "Terletak di Prefektur Fukuoka, Pulau Kyushu, Yame terkenal sebagai penghasil teh kelas atas, terutama gyokuro. Keahlian tinggi dalam menaungi tanaman teh menjadikan matcha asal Yame punya karakter manis alami yang khas.",
     terrain:
       "Perkebunan bertingkat di pegunungan berkabut dengan perbedaan suhu siang dan malam yang kontras serta aliran air sungai yang jernih.",
     legacy:
@@ -496,7 +478,6 @@ export const regions: Region[] = [
     prefectureCode: "shizuoka",
     tagline: "Negeri Teh Jepang",
     coordinates: [138.383, 34.976],
-    mapPin: { top: "54%", align: "right" },
     number: "04",
     image:
       "https://images.unsplash.com/photo-1563288486-a36b0718077c?auto=format&fit=crop&w=1400&q=85",
@@ -525,7 +506,6 @@ export const regions: Region[] = [
     prefectureCode: "kagoshima",
     tagline: "Lahir dari Tanah Vulkanik",
     coordinates: [130.763, 31.839],
-    mapPin: { top: "89%", align: "left" },
     number: "05",
     image:
       "https://images.unsplash.com/photo-1679149797659-794c517b1194?auto=format&fit=crop&w=1400&q=85",
@@ -556,7 +536,7 @@ export const historyMoments: HistoryMoment[] = [
     year: "618–907 M",
     place: "Tiongkok · Dinasti Tang",
     title: "Awal Mula Teh Padat",
-    text: "Sejarah teh bubuk berakar di Tiongkok pada masa Dinasti Tang. Daun teh dikukus lalu dipadatkan menjadi bata agar mudah disimpan dan dibawa berdagang. Sebelum diminum, teh dipanggang, digiling halus, dan direbus bersama air—cikal bakal tradisi menikmati daun teh secara utuh.",
+    text: "Sejarah teh bubuk berakar di Tiongkok pada masa Dinasti Tang. Daun teh dikukus lalu dipadatkan menjadi bata agar mudah disimpan dan dibawa berdagang. Sebelum diminum, teh dipanggang, digiling halus, dan direbus bersama air. Cara ini menjadi cikal bakal tradisi menikmati daun teh secara utuh.",
   },
   {
     id: "heian",
@@ -570,7 +550,7 @@ export const historyMoments: HistoryMoment[] = [
     year: "960–1279 M",
     place: "Tiongkok · Dinasti Song",
     title: "Lahirnya Metode Teh Kocok",
-    text: "Pada masa Dinasti Song, cara menyeduh teh bubuk berkembang pesat: daun teh kering digiling halus, lalu dikocok bersama air panas di dalam mangkuk menggunakan pengocok bambu hingga berbusa lembut—leluhur langsung gerakan chasen masa kini.",
+    text: "Pada masa Dinasti Song, cara menyeduh teh bubuk berkembang pesat: daun teh kering digiling halus, lalu dikocok bersama air panas di dalam chawan menggunakan pengocok bambu hingga berbusa lembut. Teknik ini menjadi leluhur langsung gerakan chasen masa kini.",
   },
   {
     id: "eisai",
@@ -696,7 +676,7 @@ export const originsPageContent: OriginsPageContent = {
     milling: { index: "III", heading: "Proses Pengolahan" },
   },
   leafJourney: {
-    eyebrow: "Dari Kebun hingga Mangkuk",
+    eyebrow: "Dari Kebun hingga Chawan",
     headingPrefix: "Perjalanan ",
     description:
       "Matcha bukan daun teh biasa yang sekadar dihaluskan. Pucuk teh dinaungi terlebih dahulu sebelum panen, dikukus singkat, dikeringkan tanpa digulung menjadi tencha, lalu digiling perlahan hingga sehalus bedak.",
@@ -728,12 +708,12 @@ export const gradesPageContent: GradesPageContent = {
   eyebrow: "Tiga Tingkatan Kualitas Bubuk",
   heading: "Mengenal Tiga Tingkatan Bubuk Matcha",
   headingNote:
-    "Tidak semua bubuk matcha diciptakan untuk tujuan yang sama. Perbedaan waktu panen, bagian daun yang dipakai, hingga proses pengolahannya menghasilkan tiga karakter utama—mulai dari yang paling lembut untuk dinikmati murni hingga yang punya rasa tebal untuk campuran minuman dan kue.",
+    "Tidak semua bubuk matcha diciptakan untuk tujuan yang sama. Perbedaan waktu panen, bagian daun yang dipakai, hingga proses pengolahannya menghasilkan tiga karakter utama, mulai dari yang paling lembut untuk dinikmati murni hingga yang punya rasa tebal untuk campuran minuman dan kue.",
   characteristicsLabel: "Ciri khas",
   bestForLabel: "Paling cocok untuk",
   didYouKnowTitle: "Tahukah Kamu?",
   didYouKnowText:
-    "Warna hijau cerah memang sering menjadi tanda kesegaran dan tingginya klorofil pada matcha, tetapi bukan satu-satunya penentu kualitas. Varietas daun, waktu panen, hingga cara penyimpanan (wajib kedap udara dan jauh dari cahaya/panas) sangat memengaruhi rasanya. Selain itu, istilah Ceremonial, Premium, dan Culinary sebenarnya merupakan pengelompokan global untuk memudahkan pembeli—di Jepang sendiri tidak ada standar baku tunggal untuk ketiga label tersebut.",
+    "Warna hijau cerah memang sering menjadi tanda kesegaran dan tingginya klorofil pada matcha, tetapi bukan satu-satunya penentu kualitas. Varietas daun, waktu panen, hingga cara penyimpanan (wajib kedap udara dan jauh dari cahaya/panas) sangat memengaruhi rasanya. Selain itu, istilah Ceremonial, Premium, dan Culinary sebenarnya merupakan pengelompokan global untuk memudahkan pembeli. Di Jepang sendiri, tidak ada standar baku tunggal untuk ketiga label tersebut.",
   process: {
     image: "/aset/foto/alat-penggiling-uji.jpeg",
     imageAlt: "Penggilingan daun tencha menggunakan batu granit tradisional ishi-usu",
@@ -741,14 +721,14 @@ export const gradesPageContent: GradesPageContent = {
     heading: "Digiling perlahan. Dinikmati sepenuhnya.",
     description:
       "Batu giling granit (ishi-usu) diputar perlahan agar gesekan panas tidak merusak aroma segar, warna hijau cerah, serta kandungan L-theanine pada daun teh. Satu jam kesabaran hanya menghasilkan sekitar satu genggam bubuk matcha halus.",
-    statValue: "30–40g",
+    statValue: "30–40 gram",
     statLabel: "matcha per batu giling, per jam",
   },
 }
 
 export const servePageContent: ServePageContent = {
   eyebrow: "Panduan Menyeduh Matcha",
-  heading: "Satu mangkuk. Empat gerakan.",
+  heading: "Satu chawan. Empat gerakan.",
   intro:
     "Gunakan air hangat bersuhu 70–80°C dan hindari air mendidih 100°C agar rasa manis serta umami alami daun teh tidak tertutup rasa pahit. Untuk secangkir usucha klasik, siapkan sekitar 2 gram matcha dan 70 ml air hangat.",
   video: {
@@ -764,7 +744,7 @@ export const servePageContent: ServePageContent = {
       number: "01",
       title: "Saring",
       description:
-        "Ayak sekitar 2 gram (1½ sendok bambu chashaku) bubuk matcha ke dalam mangkuk chawan hangat agar tidak menggumpal saat diseduh.",
+        "Ayak sekitar 2 gram (1½ sendok bambu chashaku) bubuk matcha ke dalam chawan hangat agar tidak menggumpal saat diseduh.",
     },
     {
       number: "02",
@@ -782,7 +762,7 @@ export const servePageContent: ServePageContent = {
       number: "04",
       title: "Nikmati",
       description:
-        "Angkat chasen perlahan dari tengah mangkuk setelah satu putaran lembut untuk merapikan busa, lalu nikmati selagi hangat.",
+        "Angkat chasen perlahan dari tengah chawan setelah satu putaran lembut untuk merapikan busa, lalu nikmati selagi hangat.",
     },
   ],
 }
@@ -791,10 +771,7 @@ export const footerContent: FooterContent = {
   brandHref: "#/home",
   brandMark: "間",
   brandName: "MATCHA no TABI",
-  tagline: "Mengenal sejarah, daerah asal, dan cerita di setiap mangkuk matcha.",
-  backTopHref: "#/home",
-  backTopLabel: "Kembali ke Atas",
-  backTopArrow: "↑",
+  tagline: "Mengenal sejarah, daerah asal, dan cerita di setiap chawan matcha.",
 }
 
 
@@ -957,11 +934,11 @@ export const brewCalculatorContent: BrewCalculatorContent = {
     "Penting: Jangan gunakan air mendidih 100°C karena panas berlebih melarutkan katekin secara instan dan membuat matcha terasa pahit menyengat.",
   timerHeading: "Timer Kocok Chasen",
   timerReadyNote:
-    "Siapkan mangkuk chawan dan chasen. Tekan tombol untuk mulai menghitung mundur 30 detik.",
+    "Siapkan chawan dan chasen. Tekan tombol untuk mulai menghitung mundur 30 detik.",
   timerRunningNote:
     "Gerakkan pergelangan tangan cepat membentuk pola huruf W atau M agar terbentuk busa mikro yang halus!",
   timerDoneNote:
-    "Selesai! Angkat chasen perlahan dari tengah permukaan busa—matcha siap dinikmati.",
+    "Selesai! Angkat chasen perlahan dari tengah permukaan busa. Matcha siap dinikmati.",
   startTimerLabel: "Mulai Timer 30 Detik",
   pauseTimerLabel: "Jeda Timer",
   resetTimerLabel: "Ulang 30 Detik",
@@ -1008,7 +985,7 @@ export const brewCalculatorContent: BrewCalculatorContent = {
       motionGuide:
         "Kocok pekatan matcha + 40 ml air hangat dengan pola W/M selama 30 detik, lalu tuang perlahan di atas gelas berisi es & susu.",
       RecommendedGrade: "Premium Grade",
-      tip: "Larutkan bubuk matcha dengan sedikit air hangat terlebih dulu—mengocok langsung di susu dingin membuat bubuk mudah menggumpal.",
+      tip: "Larutkan bubuk matcha dengan sedikit air hangat terlebih dulu. Mengocok langsung di susu dingin membuat bubuk mudah menggumpal.",
     },
   ],
 }
