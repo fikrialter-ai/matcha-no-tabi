@@ -10,13 +10,13 @@ type OriginMapProps = {
 
 // A crop in the original SVG projection. The northern coast leaves the frame at the top.
 const viewBox = "-85 285 555 400"
-// Label positions in the same projection as the pins, in the surrounding sea.
+// Each leader ends horizontally, level with the middle of its label.
 const labelPositions = {
-  uji: { x: 216, y: 443, anchor: "end" },
-  nishio: { x: 294, y: 567, anchor: "start" },
-  shizuoka: { x: 366, y: 531, anchor: "start" },
-  yame: { x: 24, y: 550, anchor: "end" },
-  kirishima: { x: 37, y: 618, anchor: "end" },
+  uji: { x: 199, y: 425, anchor: "end" },
+  nishio: { x: 320, y: 564, anchor: "start" },
+  shizuoka: { x: 358, y: 530, anchor: "start" },
+  yame: { x: 24, y: 544, anchor: "end" },
+  kirishima: { x: 34, y: 615, anchor: "end" },
 } as const
 const teaRoute = (["kirishima", "yame", "uji", "nishio", "shizuoka"] as const)
   .map((id) => japanMapData.pins[id].join(","))
@@ -37,6 +37,9 @@ export function OriginMap({ regions, selected, onSelectRegion }: OriginMapProps)
           {regions.map((region) => {
             const [x, y] = japanMapData.pins[region.id]
             const label = labelPositions[region.id]
+            const direction = label.anchor === "start" ? 1 : -1
+            const lineEnd = label.x - direction * 6
+            const elbow = lineEnd - direction * 15
             const name = `Buka cerita daerah ${region.name}, Prefektur ${region.prefecture}`
             return (
               <g
@@ -60,19 +63,17 @@ export function OriginMap({ regions, selected, onSelectRegion }: OriginMapProps)
               >
                 <title>{name}</title>
                 <path className="map-prefecture" d={japanMapData.prefecturePaths[region.id]} />
-                <line
+                <path
                   className="map-label-line"
-                  x1={x}
-                  y1={y - 6}
-                  x2={label.x + (label.anchor === "start" ? -5 : 5)}
-                  y2={label.y}
+                  d={`M${x} ${y - 13} L${elbow} ${label.y} H${lineEnd}`}
+                  fill="none"
                 />
                 <text
                   className="map-region-name"
                   x={label.x}
                   y={label.y}
                   textAnchor={label.anchor}
-                  dominantBaseline="central"
+                  dy="0.35em"
                 >
                   {region.name}
                 </text>

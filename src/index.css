@@ -1049,9 +1049,16 @@ html:has(.ritual-viewer[open]) {
 
 .map-label-line {
   stroke: rgba(232, 227, 203, 0.55);
+  stroke-linecap: round;
+  stroke-linejoin: round;
   stroke-width: 1;
   vector-effect: non-scaling-stroke;
   pointer-events: none;
+  transition: stroke 160ms ease;
+}
+
+.map-pref-group.is-highlighted .map-label-line {
+  stroke: #fff9df;
 }
 
 .map-region-name {
