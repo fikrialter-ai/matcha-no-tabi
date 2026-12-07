@@ -198,7 +198,13 @@ export function BrewCalculator() {
             </svg>
             <div className="timer-readout">
               <strong>00:{String(secondsLeft).padStart(2, "0")}</strong>
-              <span>{isRunning ? "Mengocok W / M" : secondsLeft === 0 ? "Siap disajikan" : "Detik"}</span>
+              <span>
+                {isRunning ? (
+                  <>Mengocok<br />W / M</>
+                ) : secondsLeft === 0 ? (
+                  <>Siap<br />disajikan</>
+                ) : "Detik"}
+              </span>
             </div>
           </div>
 

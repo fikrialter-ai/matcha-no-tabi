@@ -463,24 +463,24 @@ footer {
 }
 
 .timeline {
-  margin-top: 1.25rem;
+  margin-top: 1.5rem;
 }
 
 .timeline-item {
   display: grid;
-  gap: 0.85rem;
-  grid-template-columns: 0.7rem 6.5rem minmax(0, 1fr);
-  padding-bottom: 1rem;
+  column-gap: 0.9rem;
+  grid-template-columns: 0.7rem 8.25rem minmax(0, 1fr);
+  padding-bottom: 1.4rem;
   position: relative;
 }
 
 .timeline-item::before {
   background: rgba(216, 211, 179, 0.24);
-  bottom: 0;
+  bottom: -0.8rem;
   content: "";
-  left: 0.3rem;
+  left: calc(0.35rem - 0.5px);
   position: absolute;
-  top: 0.55rem;
+  top: 0.8rem;
   width: 1px;
 }
 
@@ -498,7 +498,7 @@ footer {
   border-radius: 50%;
   box-shadow: 0 0 0 1px rgba(216, 211, 179, 0.45);
   height: 0.7rem;
-  margin-top: 0.25rem;
+  margin-top: 0.45rem;
   position: relative;
   width: 0.7rem;
   z-index: 1;
@@ -512,13 +512,16 @@ footer {
 .timeline-meta strong {
   font-family: var(--font-serif-text);
   font-size: 1.0625rem;
+  line-height: 1.55;
+  text-wrap: balance;
   font-weight: 400;
 }
 
 .timeline-meta span {
   color: rgba(232, 227, 203, 0.94);
   font-size: 0.8125rem;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.055em;
+  text-wrap: balance;
   line-height: 1.5;
   margin-top: 0.2rem;
   text-transform: uppercase;
@@ -528,7 +531,8 @@ footer {
   font-family: var(--font-serif-text);
   font-size: 1.25rem;
   font-weight: 400;
-  line-height: 1.25;
+  line-height: 1.3;
+  text-wrap: balance;
 }
 
 .timeline-item p {
@@ -536,7 +540,8 @@ footer {
   font-size: 0.9375rem;
   line-height: 1.6;
   margin-top: 0.35rem;
-  max-width: 35rem;
+  max-width: 62ch;
+  text-wrap: pretty;
 }
 
 .history-note {
@@ -578,6 +583,162 @@ footer {
   color: rgba(232, 227, 203, 0.94);
   font-size: 1rem;
   line-height: 1.7;
+}
+
+.ritual {
+  padding-bottom: var(--section-space);
+}
+
+.ritual header {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 1rem;
+  border-top: 1px solid var(--color-sand);
+  padding-block: 1.6rem 1.25rem;
+}
+
+.ritual h2 {
+  margin-top: 0.35rem;
+  font: 400 var(--section-title-size)/1.15 var(--font-serif);
+  letter-spacing: -0.035em;
+}
+
+.ritual button {
+  cursor: pointer;
+}
+
+.ritual header button {
+  color: var(--color-forest);
+  font-size: 0.875rem;
+  white-space: nowrap;
+  min-height: 2.75rem;
+  text-decoration: underline;
+  text-underline-offset: 0.3rem;
+}
+
+.ritual-photos {
+  display: grid;
+  grid-template-columns: 43fr 29fr 28fr;
+  grid-template-rows: 55fr 45fr;
+  height: clamp(24rem, 40vw, 32rem);
+  gap: 0.75rem;
+}
+
+.ritual-photos button {
+  overflow: hidden;
+  cursor: zoom-in;
+}
+
+.ritual-photos button:first-child {
+  grid-row: span 2;
+}
+
+.ritual-photos button:last-child {
+  grid-column: span 2;
+}
+
+.ritual-photos img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.ritual-photos button:nth-child(3) img {
+  object-position: 50% 73%;
+}
+
+.ritual-photos button:last-child img {
+  object-position: 50% 65%;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .ritual-photos img {
+    transition: scale 550ms ease-out;
+  }
+
+  @media (hover: hover) {
+    .ritual-photos button:hover img {
+      scale: 1.045;
+    }
+  }
+
+  @supports (animation-timeline: view()) {
+    .ritual-photos {
+      animation: reveal-ritual linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 40%;
+    }
+  }
+}
+
+@keyframes reveal-ritual {
+  from { opacity: 0.45; }
+  to { opacity: 1; }
+}
+
+html:has(.ritual-viewer[open]) {
+  overflow: hidden;
+}
+
+.ritual-viewer {
+  margin: auto;
+  background: transparent;
+  color: var(--color-paper);
+  width: min(92vw, 60dvh, calc(75dvh - 3rem));
+  max-width: none;
+  max-height: none;
+}
+
+.ritual-viewer::backdrop {
+  background: rgb(19 23 13 / 94%);
+}
+
+.ritual-viewer img {
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  object-fit: contain;
+}
+
+.ritual-viewer > div {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding-top: 0.5rem;
+}
+
+.ritual-viewer button {
+  font-size: 1.5rem;
+  width: 2.75rem;
+  height: 2.75rem;
+}
+
+.ritual-viewer button:focus-visible {
+  outline: 1px solid currentColor;
+  outline-offset: -2px;
+}
+
+.ritual-viewer button:last-child {
+  margin-left: auto;
+}
+
+@media (max-width: 700px) {
+  .ritual-photos {
+    display: flex;
+    gap: 0.6rem;
+    height: auto;
+    overflow-x: auto;
+    scrollbar-width: thin;
+    scrollbar-color: var(--color-sand) transparent;
+    scroll-snap-type: x mandatory;
+  }
+
+  .ritual-photos button {
+    flex: 0 0 min(83%, 21rem);
+    aspect-ratio: 3 / 4;
+    scroll-snap-align: start;
+    outline-offset: -4px;
+  }
 }
 
 .surabaya-guide {
@@ -1848,12 +2009,18 @@ footer > p {
   }
 
   .timeline-item {
-    gap: 0.35rem 0.7rem;
-    grid-template-columns: 0.8rem 1fr;
+    grid-template-columns: 0.7rem minmax(0, 1fr);
+    gap: 0.45rem 0.75rem;
   }
 
   .timeline-meta {
-    grid-column: 2;
+    flex-flow: row wrap;
+    gap: 0.1rem 0.75rem;
+    align-items: baseline;
+  }
+
+  .timeline-meta span {
+    margin-top: 0;
   }
 
   .timeline-item > div:last-child {
@@ -2602,17 +2769,52 @@ footer > p {
 }
 
 .grade-knowledge {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 26%;
+  align-items: center;
+  gap: 1.5rem;
   background: rgba(255, 255, 255, 0.28);
   border: 1px solid var(--color-sand);
   margin-top: 1.5rem;
-  padding: 1rem 1.25rem;
+  padding: 1.25rem 0 1.25rem 1.25rem;
+}
+
+.grade-knowledge img {
+  width: 100%;
+  aspect-ratio: 2 / 1;
+  object-fit: cover;
+  object-position: center 62%;
+  mix-blend-mode: multiply;
+  filter: brightness(1.23) saturate(0.8);
+  mask-image: linear-gradient(transparent, black 15% 85%, transparent);
+}
+
+@media (max-width: 700px) {
+  .grade-knowledge {
+    grid-template-columns: 1fr 34%;
+    gap: 0.65rem;
+    padding: 1rem 0 1rem 1rem;
+  }
+
+  .grade-knowledge > div {
+    display: contents;
+  }
+
+  .grade-knowledge p {
+    grid-column: 1 / -1;
+    padding-right: 1rem;
+  }
+
+  .grade-knowledge img {
+    grid-area: 1 / 2;
+  }
 }
 
 .grade-knowledge h3 {
   font-family: var(--font-serif-text);
   font-size: 1.35rem;
   font-weight: 500;
-  margin-bottom: 0.65rem;
+  margin-bottom: 0.35rem;
 }
 
 .grade-knowledge p {
@@ -3226,9 +3428,11 @@ footer > p {
 }
 
 .timer-readout {
+  align-items: center;
   display: flex;
   flex-direction: column;
   grid-area: 1 / 1;
+  text-align: center;
 }
 
 .timer-readout strong {
@@ -3241,8 +3445,9 @@ footer > p {
 
 .timer-readout span {
   font-size: 0.6875rem;
-  letter-spacing: 0.06em;
-  margin-top: 0.2rem;
+  letter-spacing: 0.04em;
+  line-height: 1.2;
+  margin-top: 0.3rem;
   opacity: 0.88;
   text-transform: uppercase;
 }

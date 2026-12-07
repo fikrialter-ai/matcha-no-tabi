@@ -21,6 +21,7 @@ import {
 } from "./data/matchaData"
 import { OriginMap } from "./components/OriginMap"
 import { HistoryTimeline } from "./components/HistoryTimeline"
+import { RitualGallery } from "./components/RitualGallery"
 import { MatchaMixer } from "./components/MatchaMixer"
 import { BrewCalculator } from "./components/BrewCalculator"
 import { BrandLogo } from "./components/BrandLogo"
@@ -251,6 +252,8 @@ function App() {
               </div>
             </div>
           </section>
+
+          <RitualGallery />
 
           <section className="surabaya-guide" aria-labelledby="surabaya-heading">
             <div className="section-shell">
@@ -627,8 +630,11 @@ function App() {
             </div>
 
             <aside className="grade-knowledge">
-              <h3>{gradesPageContent.didYouKnowTitle}</h3>
-              <p>{gradesPageContent.didYouKnowText}</p>
+              <div>
+                <h3>{gradesPageContent.didYouKnowTitle}</h3>
+                <p>{gradesPageContent.didYouKnowText}</p>
+              </div>
+              <img src="/aset/aset-req 5.jpeg" alt="" loading="lazy" />
             </aside>
           </section>
 
